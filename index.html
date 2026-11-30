@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b18">
+<title>JBgames — Mini Game Arcade</title>
+<style>
+:root{--bg:#090b18;--panel:#12172a;--panel2:#1a2140;--line:#293252;--text:#f5f7ff;--muted:#a5aecb;--purple:#9b72ff;--blue:#4bb8ff;--green:#5be0a0;--gold:#ffd36a;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 12% 0%,#1a1740 0,transparent 34%),radial-gradient(circle at 100% 30%,#102c48 0,transparent 28%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;color:inherit}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px clamp(16px,4vw,54px);background:#090b18dc;backdrop-filter:blur(16px);border-bottom:1px solid #252b47}
+.brand{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:-1px;font-size:1.35rem}.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--blue));box-shadow:0 5px 24px #795dff66;font-size:1.2rem}
+.nav{display:flex;gap:7px;flex-wrap:wrap}.nav button,.quiet-btn{background:transparent;color:var(--muted);padding:10px 13px;border-radius:11px;font-weight:700}.nav button.active,.nav button:hover,.quiet-btn:hover{background:var(--panel2);color:white}
+.profile{display:flex;align-items:center;gap:10px}.coin-pill,.level-pill{padding:9px 12px;border:1px solid var(--line);background:var(--panel);border-radius:12px;font-weight:800;white-space:nowrap}.coin-pill{color:var(--gold)}
+main{max-width:1180px;margin:auto;padding:38px 22px 70px}.eyebrow{color:#b9a5ff;text-transform:uppercase;letter-spacing:2px;font-size:.75rem;font-weight:900}.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center;margin:18px 0 38px}.hero h1{font-size:clamp(2.6rem,6vw,5rem);line-height:.98;letter-spacing:-3px;margin:12px 0}.gradient{background:linear-gradient(90deg,#c1a8ff,#63c8ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:1.08rem;max-width:580px;line-height:1.7}.hero-art{min-height:230px;border:1px solid #3a3b70;border-radius:26px;background:radial-gradient(circle at 50% 45%,#5c48a855,transparent 52%),linear-gradient(145deg,#171c39,#10162b);display:grid;place-items:center;position:relative;overflow:hidden}.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #a78bfa44;border-radius:50%;width:230px;height:230px}.hero-art:after{width:310px;height:310px}.arcade-icon{font-size:6rem;filter:drop-shadow(0 0 25px #9b72ff);z-index:1}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:34px 0 16px}.section-head h2{margin:0;font-size:1.55rem}.muted{color:var(--muted)}.games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.game-card{background:linear-gradient(150deg,#171d36,#111629);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.2s transform,.2s border-color}.game-card:hover{transform:translateY(-4px);border-color:#7664ca}.game-art{height:185px;display:grid;place-items:center;position:relative;overflow:hidden}.game-art.ball{background:radial-gradient(circle at 50% 45%,#2b91d866,transparent 35%),linear-gradient(135deg,#101b38,#201448)}.game-art.baseball{background:radial-gradient(ellipse at 50% 100%,#276c48 0,transparent 48%),linear-gradient(135deg,#10263b,#25204c)}.big-emoji{font-size:5.5rem;filter:drop-shadow(0 10px 20px #0008)}.game-art .tag{position:absolute;top:15px;left:15px;background:#090b18b8;border:1px solid #ffffff22;padding:7px 10px;border-radius:9px;font-size:.72rem;font-weight:900;letter-spacing:1px}.game-info{padding:20px}.game-info h3{margin:0 0 8px;font-size:1.3rem}.game-info p{color:var(--muted);line-height:1.55;margin:0 0 18px}.primary,.secondary{padding:12px 17px;border-radius:12px;font-weight:900;transition:.15s}.primary{background:linear-gradient(100deg,#8d66f5,#428fe9);box-shadow:0 7px 22px #5f54d344}.primary:hover{filter:brightness(1.12);transform:translateY(-1px)}.secondary{background:#252d4c;border:1px solid #3a456c}.secondary:hover{background:#303b62}.full{width:100%}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}.stat{background:#12172a;border:1px solid var(--line);border-radius:16px;padding:16px}.stat small{display:block;color:var(--muted);font-weight:700}.stat strong{display:block;font-size:1.45rem;margin-top:6px}
+.screen{display:none}.screen.active{display:block}.game-top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}.game-top h2{margin:0;font-size:1.8rem}.game-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:18px}.panel{background:linear-gradient(150deg,#171d36,#111629);border:1px solid var(--line);border-radius:20px;padding:20px}.panel h3{margin:0 0 14px}.score-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.score-box{background:#0d1224;border:1px solid #283252;border-radius:13px;padding:12px}.score-box small{display:block;color:var(--muted);font-size:.72rem;font-weight:800;text-transform:uppercase}.score-box strong{font-size:1.35rem;display:block;margin-top:4px}
+.click-stage{min-height:360px;border-radius:17px;background:radial-gradient(circle at center,#273b70 0,#111b38 48%,#0c1124 100%);display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid #33416b}.click-stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff20 1px,transparent 1px);background-size:24px 24px;opacity:.35}.orb-button{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#d8f8ff,#65caff 18%,#2877e9 56%,#2635a5 100%);box-shadow:inset -16px -20px 30px #101c72aa,inset 10px 10px 22px #ffffff88,0 0 35px #4baaffaa,0 0 90px #6958ff55;position:relative;z-index:1;transition:transform .09s;display:grid;place-items:center;font-size:3.8rem}.orb-button:active{transform:scale(.92)}.orb-button:hover{filter:brightness(1.08)}.float-text{position:absolute;color:#fff;font-weight:1000;font-size:1.4rem;pointer-events:none;z-index:3;animation:floatUp .8s ease-out forwards;text-shadow:0 2px 10px #000}.click-hint{position:absolute;bottom:18px;color:#aebce5;font-size:.85rem;z-index:1}.upgrade-list{display:grid;gap:10px}.upgrade{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0d1224;border:1px solid #293354;border-radius:13px;padding:12px}.upgrade strong{display:block;font-size:.92rem}.upgrade small{color:var(--muted)}.upgrade button{background:#27365d;color:#dbe9ff;border:1px solid #3b568b;padding:9px 11px;border-radius:9px;font-weight:900;white-space:nowrap}.upgrade button:disabled{opacity:.4;cursor:not-allowed}.progress{height:8px;border-radius:10px;background:#293252;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--blue));width:0}
+.derby-field{position:relative;min-height:365px;border-radius:17px;overflow:hidden;border:1px solid #35476b;background:linear-gradient(#6ab0df 0%,#9ad4ef 43%,#367c54 44%,#195339 100%)}.stadium-lights{position:absolute;top:12px;left:8%;right:8%;height:95px;border-radius:50%;border-top:5px solid #e4f6ff77;box-shadow:0 -9px 22px #fff6}.crowd{position:absolute;top:65px;left:0;right:0;height:72px;background:repeating-linear-gradient(90deg,#1e3155 0 10px,#d7d8c4 10px 14px,#742f54 14px 22px);opacity:.75;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}.field-diamond{position:absolute;width:260px;height:260px;background:#b5a16a;transform:rotate(45deg);bottom:-165px;left:50%;margin-left:-130px;border:3px solid #f4e9c2}.grass{position:absolute;bottom:0;left:0;right:0;height:45%;background:repeating-linear-gradient(110deg,#26784b 0 34px,#2b8753 34px 68px);clip-path:polygon(0 40%,50% 0,100% 40%,100% 100%,0 100%)}.mound{position:absolute;width:100px;height:55px;background:#bd9d65;border-radius:50%;bottom:78px;left:50%;transform:translateX(-50%);border:2px solid #e6d09b}.batter{position:absolute;bottom:35px;left:50%;transform:translateX(-50%);font-size:5rem;z-index:2;filter:drop-shadow(0 4px 4px #0005)}.pitch-ball{position:absolute;top:38%;left:50%;font-size:1.5rem;z-index:4;display:none;filter:drop-shadow(0 2px 5px #000)}.flight-ball{position:absolute;display:none;z-index:5;font-size:1.8rem;filter:drop-shadow(0 0 8px #fff)}.derby-overlay{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#07101b55;z-index:6;padding:18px}.derby-overlay.hidden{display:none}.overlay-card{background:#0d1427eF;border:1px solid #7180a8;border-radius:17px;padding:20px;max-width:330px;box-shadow:0 18px 50px #0007}.overlay-card h3{margin:0 0 8px}.overlay-card p{color:#c0cbe4;line-height:1.5}.timing-wrap{margin-top:15px}.timing-bar{height:18px;border-radius:20px;position:relative;overflow:hidden;background:linear-gradient(90deg,#e65e6d 0 25%,#e9b84e 25% 40%,#4bd18e 40% 60%,#e9b84e 60% 75%,#e65e6d 75%)}.timing-marker{position:absolute;top:-4px;left:0;width:5px;height:26px;background:white;box-shadow:0 0 7px #000;transform:translateX(-50%)}.timing-label{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem;margin-top:6px}.action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.action-row>*{flex:1}.result-box{margin-top:12px;padding:12px;border-radius:12px;background:#0d1224;border:1px solid #293252;color:#dce6ff;min-height:48px}.hidden{display:none!important}
+.achievement{display:flex;gap:12px;align-items:center;padding:13px;background:#0d1224;border:1px solid #293252;border-radius:13px}.achievement .medal{font-size:1.7rem}.achievement small{display:block;color:var(--muted);margin-top:3px}
+footer{border-top:1px solid #252b47;padding:24px;text-align:center;color:#7783a5;font-size:.85rem}
+@keyframes floatUp{0%{opacity:1;transform:translateY(0) scale(.8)}100%{opacity:0;transform:translateY(-75px) scale(1.2)}}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hero-art{min-height:180px}.game-layout{grid-template-columns:1fr}.stats-row{grid-template-columns:repeat(2,1fr)}.profile .level-pill{display:none}}
+@media(max-width:560px){.topbar{flex-wrap:wrap}.brand{font-size:1.15rem}.nav{order:3;width:100%;justify-content:space-between}.nav button{padding:8px}.profile{margin-left:auto}.coin-pill{font-size:.85rem}main{padding:25px 14px 50px}.games-grid{grid-template-columns:1fr}.game-art{height:155px}.hero h1{letter-spacing:-2px}.game-top{align-items:flex-start}.score-strip{gap:6px}.score-box{padding:9px}.score-box strong{font-size:1.1rem}.click-stage{min-height:300px}.orb-button{width:160px;height:160px}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">JB</span><span>JB<span class="gradient">games</span></span></div>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="active" data-screen="home">Home</button>
+    <button data-screen="games">Games</button>
+    <button data-screen="stats">Stats</button>
+  </nav>
+  <div class="profile"><span class="level-pill">⭐ Level <b id="level">1</b></span><span class="coin-pill">🪙 <b id="coins">0</b></span></div>
+</header>
+<main>
+  <section id="home" class="screen active">
+    <div class="hero">
+      <div><div class="eyebrow">Your personal arcade</div><h1>Welcome to<br><span class="gradient">JBgames.</span></h1><p>Jump into quick challenges, chase high scores, earn coins, and build your arcade legacy. Two games are ready to play — more can be added as the arcade grows.</p><button class="primary" onclick="showScreen('games')">Explore games&nbsp; →</button></div>
+      <div class="hero-art"><div class="arcade-icon">🕹️</div></div>
+    </div>
+    <div class="section-head"><div><div class="eyebrow">Pick your challenge</div><h2>Featured games</h2></div><span class="muted">2 games available</span></div>
+    <div class="games-grid">
+      <article class="game-card"><div class="game-art ball"><span class="tag">CLICK • UPGRADE • REPEAT</span><div class="big-emoji">🔵</div></div><div class="game-info"><h3>Ball Clicker</h3><p>Tap the glowing orb, build your click power, buy auto-clickers, and see how high your score can climb.</p><button class="primary full" onclick="startClicker()">Play Ball Clicker →</button></div></article>
+      <article class="game-card"><div class="game-art baseball"><span class="tag">TIME YOUR SWING</span><div class="big-emoji">⚾</div></div><div class="game-info"><h3>Home Run Derby</h3><p>Read the pitch, nail your timing, and launch baseballs into the stands. Can you set a monster distance record?</p><button class="primary full" onclick="startDerby()">Play Home Run Derby →</button></div></article>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><small>Total clicks</small><strong id="homeClicks">0</strong></div><div class="stat"><small>Home runs</small><strong id="homeRuns">0</strong></div><div class="stat"><small>Best distance</small><strong id="homeDistance">0 ft</strong></div><div class="stat"><small>Games played</small><strong id="homePlayed">0</strong></div>
+    </div>
+  </section>
+
+  <section id="games" class="screen">
+    <div class="section-head"><div><div class="eyebrow">The arcade floor</div><h2>Choose a game</h2><p class="muted">Your progress is shared across the arcade.</p></div></div>
+    <div class="games-grid">
+      <article class="game-card"><div class="game-art ball"><div class="big-emoji">🔵</div></div><div class="game-info"><h3>Ball Clicker</h3><p>Click for points, then invest in upgrades that keep earning while you play.</p><button class="primary full" onclick="startClicker()">Play now</button></div></article>
+      <article class="game-card"><div class="game-art baseball"><div class="big-emoji">⚾</div></div><div class="game-info"><h3>Home Run Derby</h3><p>Ten pitches. One bat. Try to smash your personal distance record.</p><button class="primary full" onclick="startDerby()">Play now</button></div></article>
+    </div>
+  </section>
+
+  <section id="clicker" class="screen">
+    <div class="game-top"><div><div class="eyebrow">Mini-game 01</div><h2>🔵 Ball Clicker</h2></div><button class="quiet-btn" onclick="showScreen('games')">← Back to games</button></div>
+    <div class="game-layout">
+      <div class="panel">
+        <div class="score-strip"><div class="score-box"><small>Click points</small><strong id="clickScore">0</strong></div><div class="score-box"><small>Coins</small><strong id="clickCoins">0</strong></div><div class="score-box"><small>Per click</small><strong id="clickPower">1</strong></div></div>
+        <div class="click-stage" id="clickStage"><button class="orb-button" id="orb" aria-label="Click the ball">✦</button><div class="click-hint">CLICK OR TAP THE BALL</div></div>
+        <div class="action-row"><button class="secondary" onclick="resetClickerConfirm()">Reset clicker</button><button class="secondary" onclick="showScreen('stats')">View stats</button></div>
+      </div>
+      <aside class="panel"><h3>🛠️ Upgrade shop</h3><p class="muted" style="font-size:.88rem;margin-top:-6px">Spend coins to make every click more powerful.</p><div class="upgrade-list" id="upgradeList"></div><div class="result-box">💡 Tip: Auto-clickers keep earning points while you're in the arcade.</div></aside>
+    </div>
+  </section>
+
+  <section id="derby" class="screen">
+    <div class="game-top"><div><div class="eyebrow">Mini-game 02</div><h2>⚾ Home Run Derby</h2></div><button class="quiet-btn" onclick="showScreen('games')">← Back to games</button></div>
+    <div class="game-layout">
+      <div class="panel">
+        <div class="score-strip"><div class="score-box"><small>Home runs</small><strong id="derbyHR">0</strong></div><div class="score-box"><small>Balls left</small><strong id="ballsLeft">10</strong></div><div class="score-box"><small>Best hit</small><strong id="roundBest">0 ft</strong></div></div>
+        <div class="derby-field" id="derbyField">
+          <div class="stadium-lights"></div><div class="crowd"></div><div class="grass"></div><div class="field-diamond"></div><div class="mound"></div><div class="batter" id="batter">🏏</div><div class="pitch-ball" id="pitchBall">⚾</div><div class="flight-ball" id="flightBall">⚾</div>
+          <div class="derby-overlay" id="derbyOverlay"><div class="overlay-card"><h3 id="overlayTitle">Step up to the plate!</h3><p id="overlayText">You have 10 pitches. Swing when the pitch reaches the green timing zone for your best chance at a home run.</p><button class="primary" id="overlayButton" onclick="beginDerby()">Start derby</button></div></div>
+        </div>
+        <div class="timing-wrap"><div class="timing-bar"><div class="timing-marker" id="timingMarker"></div></div><div class="timing-label"><span>EARLY</span><span>PERFECT</span><span>LATE</span></div></div>
+        <div class="action-row"><button class="primary" id="swingBtn" onclick="swing()" disabled>⚾ Swing (Space)</button><button class="secondary" onclick="beginDerby()">New round</button></div>
+        <div class="result-box" id="derbyResult" aria-live="polite">Start the derby when you're ready.</div>
+      </div>
+      <aside class="panel"><h3>🏆 Derby scoreboard</h3><div class="score-box" style="margin-bottom:10px"><small>Career home runs</small><strong id="careerHR">0</strong></div><div class="score-box" style="margin-bottom:10px"><small>Personal best distance</small><strong id="careerBest">0 ft</strong></div><div class="score-box"><small>Derbies played</small><strong id="derbiesPlayed">0</strong></div><div class="result-box">🎯 <b>How to play</b><br><br>Watch the timing marker move across the bar. Press <b>Space</b> or tap <b>Swing</b> as it enters the green center. Perfect timing gives the ball maximum power. You get 10 pitches per round.</div></aside>
+    </div>
+  </section>
+
+  <section id="stats" class="screen">
+    <div class="section-head"><div><div class="eyebrow">Your arcade record</div><h2>Player statistics</h2><p class="muted">A snapshot of your JBgames progress.</p></div></div>
+    <div class="stats-row">
+      <div class="stat"><small>Player level</small><strong id="statLevel">1</strong></div><div class="stat"><small>Total coins</small><strong id="statCoins">0</strong></div><div class="stat"><small>All-time clicks</small><strong id="statClicks">0</strong></div><div class="stat"><small>All-time home runs</small><strong id="statHR">0</strong></div>
+    </div>
+    <div class="game-layout" style="margin-top:18px"><div class="panel"><h3>📈 Progress</h3><div style="display:flex;justify-content:space-between"><b>XP to next level</b><span id="xpText" class="muted">0 / 100 XP</span></div><div class="progress"><span id="xpBar"></span></div><p class="muted" style="line-height:1.6">Earn XP by clicking the ball and playing Home Run Derby. Your level is saved automatically on this device.</p></div><div class="panel"><h3>🎖️ Milestones</h3><div class="upgrade-list" id="achievements"></div></div></div>
+    <div class="panel" style="margin-top:18px"><h3>Save data</h3><p class="muted">Your scores, coins, upgrades, and records are saved in this browser using local storage.</p><button class="secondary" onclick="exportSave()">Export save data</button> <button class="secondary" onclick="wipeSave()">Erase all progress</button></div>
+  </section>
+</main>
+<footer>JBgames · A little arcade, a lot of fun. <span id="saveStatus">Progress saves automatically.</span></footer>
+<script>
+const KEY='jbgames_save_v1';
+const fresh=()=>({coins:0,xp:0,totalClicks:0,clickScore:0,power:1,auto:0,clickUpgrades:0,homeRuns:0,bestDistance:0,derbiesPlayed:0,gamesPlayed:0,clickBest:0});
+let data={...fresh(),...load()};
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));document.getElementById('saveStatus').textContent='Progress saved ✓'}catch(e){document.getElementById('saveStatus').textContent='Could not save in this browser.'}updateGlobal()}
+function fmt(n){return Math.floor(n).toLocaleString()}
+function level(){return Math.floor(data.xp/100)+1}
+function addXP(n){data.xp+=n}
+function updateGlobal(){
+ const ids=['coins','clickCoins','statCoins'];ids.forEach(id=>{let el=document.getElementById(id);if(el)el.textContent=fmt(data.coins)});
+ ['level','statLevel'].forEach(id=>{let el=document.getElementById(id);if(el)el.textContent=level()});
+ const set=(id,v)=>{let e=document.getElementById(id);if(e)e.textContent=v};
+ set('homeClicks',fmt(data.totalClicks));set('homeRuns',fmt(data.homeRuns));set('homeDistance',fmt(data.bestDistance)+' ft');set('homePlayed',fmt(data.gamesPlayed));
+ set('statClicks',fmt(data.totalClicks));set('statHR',fmt(data.homeRuns));set('careerHR',fmt(data.homeRuns));set('careerBest',fmt(data.bestDistance)+' ft');set('derbiesPlayed',fmt(data.derbiesPlayed));
+ set('xpText',(data.xp%100)+' / 100 XP');let bar=document.getElementById('xpBar');if(bar)bar.style.width=(data.xp%100)+'%';
+ renderAchievements();
+}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));updateGlobal();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showScreen(b.dataset.screen)));
+function startClicker(){showScreen('clicker');renderClicker()}
+function renderClicker(){
+ document.getElementById('clickScore').textContent=fmt(data.clickScore);document.getElementById('clickCoins').textContent=fmt(data.coins);document.getElementById('clickPower').textContent=fmt(data.power);
+ const upgrades=[
+  {name:'Stronger Click',desc:'+1 point per click',cost:Math.floor(25*Math.pow(1.65,data.clickUpgrades)),buy:()=>{data.power++;data.clickUpgrades++}},
+  {name:'Auto Clicker',desc:'+1 point every second',cost:Math.floor(80*Math.pow(1.8,data.auto)),buy:()=>{data.auto++}}
+ ];
+ const list=document.getElementById('upgradeList');list.innerHTML='';
+ upgrades.forEach((u,i)=>{let row=document.createElement('div');row.className='upgrade';let info=document.createElement('div');info.innerHTML='<strong>'+u.name+'</strong><small>'+u.desc+'</small>';let btn=document.createElement('button');btn.textContent='🪙 '+fmt(u.cost);btn.disabled=data.coins<u.cost;btn.onclick=()=>{if(data.coins<u.cost)return;data.coins-=u.cost;u.buy();save();renderClicker()};row.append(info,btn);list.append(row)});
+}
+document.getElementById('orb').addEventListener('click',e=>{
+ data.clickScore+=data.power;data.totalClicks++;data.clickBest=Math.max(data.clickBest,data.clickScore);data.coins+=Math.max(1,Math.floor(data.power/2));addXP(1);
+ const stage=document.getElementById('clickStage'),t=document.createElement('span');t.className='float-text';t.textContent='+'+data.power;const r=e.currentTarget.getBoundingClientRect(),s=stage.getBoundingClientRect();t.style.left=(r.left-s.left+r.width/2+(Math.random()*70-35))+'px';t.style.top=(r.top-s.top+20)+'px';stage.append(t);setTimeout(()=>t.remove(),850);
+ renderClicker();updateGlobal();save();
+});
+setInterval(()=>{if(data.auto>0){data.clickScore+=data.auto;data.coins+=Math.max(1,Math.floor(data.auto/2));addXP(Math.min(data.auto,5));if(document.getElementById('clicker').classList.contains('active'))renderClicker();save()}},1000);
+function resetClickerConfirm(){if(confirm('Reset your clicker score and upgrades? Your shared coins and overall stats will stay.')){data.clickScore=0;data.power=1;data.auto=0;data.clickUpgrades=0;save();renderClicker()}}
+let derby={active:false,balls:10,hrs:0,best:0,marker:0,direction:1,timer:null,pitchTimer:null,pitching:false};
+function startDerby(){showScreen('derby');showOverlay('Ready for the derby?','You have 10 pitches. Watch the marker and swing when it reaches the green zone.', 'Start derby',beginDerby);updateDerbyUI()}
+function showOverlay(title,txt,button,fn){document.getElementById('overlayTitle').textContent=title;document.getElementById('overlayText').textContent=txt;let b=document.getElementById('overlayButton');b.textContent=button;b.onclick=fn;document.getElementById('derbyOverlay').classList.remove('hidden')}
+function hideOverlay(){document.getElementById('derbyOverlay').classList.add('hidden')}
+function updateDerbyUI(){document.getElementById('derbyHR').textContent=derby.hrs;document.getElementById('ballsLeft').textContent=derby.balls;document.getElementById('roundBest').textContent=derby.best+' ft';document.getElementById('swingBtn').disabled=!derby.active||!derby.pitching}
+function beginDerby(){
+ clearInterval(derby.timer);clearTimeout(derby.pitchTimer);derby={...derby,active:true,balls:10,hrs:0,best:0,marker:0,direction:1,pitching:false};data.derbiesPlayed++;data.gamesPlayed++;save();hideOverlay();document.getElementById('derbyResult').textContent='Get ready for pitch 1!';document.getElementById('batter').textContent='🏏';updateDerbyUI();nextPitch();
+}
+function nextPitch(){
+ if(!derby.active)return;if(derby.balls<=0){endDerby();return}
+ derby.pitching=false;document.getElementById('swingBtn').disabled=true;document.getElementById('pitchBall').style.display='block';document.getElementById('pitchBall').style.left='50%';document.getElementById('pitchBall').style.top='30%';
+ let start=performance.now();derby.marker=0;derby.direction=1;
+ clearInterval(derby.timer);
+ derby.timer=setInterval(()=>{
+  derby.marker+=2.7*derby.direction;if(derby.marker>=100){derby.marker=100;derby.direction=-1}if(derby.marker<=0){derby.marker=0;derby.direction=1}
+  document.getElementById('timingMarker').style.left=derby.marker+'%';
+  let progress=Math.min(1,(performance.now()-start)/1600);document.getElementById('pitchBall').style.top=(30+progress*45)+'%';
+  if(progress>=1){clearInterval(derby.timer);if(derby.pitching)resolveSwing(derby.marker);else missPitch('You watched that one go by!');}
+ },24);
+ derby.pitching=true;document.getElementById('swingBtn').disabled=false;updateDerbyUI();
+}
+function swing(){if(!derby.active||!derby.pitching)return;let timing=derby.marker;clearInterval(derby.timer);derby.pitching=false;document.getElementById('swingBtn').disabled=true;document.getElementById('batter').textContent='🏏';resolveSwing(timing)}
+function resolveSwing(t){
+ document.getElementById('pitchBall').style.display='none';derby.balls--;let diff=Math.abs(t-50);let quality=diff<8?'PERFECT':diff<17?'GREAT':diff<29?'GOOD':diff<39?'WEAK':'MISS';
+ let hit=quality!=='MISS';let distance=hit?Math.round(260+(1-diff/50)*210+Math.random()*22):0;
+ if(hit&&distance>=300){derby.hrs++;data.homeRuns++;derby.best=Math.max(derby.best,distance);data.bestDistance=Math.max(data.bestDistance,distance);data.coins+=Math.max(5,Math.floor(distance/18));addXP(12);document.getElementById('derbyResult').textContent=quality+'! HOME RUN — '+distance+' feet! 🏟️';animateFlight(distance)}
+ else if(hit){document.getElementById('derbyResult').textContent=quality+' contact — '+distance+' ft. Not quite enough to clear the fence.';addXP(3);data.coins+=2}
+ else{document.getElementById('derbyResult').textContent='Swing and a miss! The pitch got past you.'}
+ save();updateDerbyUI();setTimeout(()=>{if(derby.active){if(derby.balls<=0)endDerby();else nextPitch()}},hit?1500:1100);
+}
+function missPitch(msg){if(!derby.active)return;derby.pitching=false;derby.balls--;document.getElementById('pitchBall').style.display='none';document.getElementById('derbyResult').textContent=msg;updateDerbyUI();setTimeout(()=>{if(derby.active){if(derby.balls<=0)endDerby();else nextPitch()}},900)}
+function animateFlight(distance){let b=document.getElementById('flightBall');b.style.display='block';b.style.left='50%';b.style.top='58%';b.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate(90px,-190px) scale(.45)',opacity:0}],{duration:950,easing:'ease-out'}).onfinish=()=>b.style.display='none'}
+function endDerby(){derby.active=false;clearInterval(derby.timer);document.getElementById('pitchBall').style.display='none';document.getElementById('swingBtn').disabled=true;document.getElementById('derbyResult').textContent='Round complete! You hit '+derby.hrs+' home runs. Best hit: '+derby.best+' ft.';updateDerbyUI();save();showOverlay('Derby complete!','You hit '+derby.hrs+' home runs. Your best hit this round was '+derby.best+' feet. Want another round?','Play again',beginDerby)}
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&document.getElementById('derby').classList.contains('active')){e.preventDefault();swing()}});
+function renderAchievements(){let a=[['🖱️','First Click',data.totalClicks>=1,'Click the ball once'],['🧤','Click Collector',data.totalClicks>=100,'Reach 100 total clicks'],['⚾','First Dinger',data.homeRuns>=1,'Hit your first home run'],['🚀','Long Ball',data.bestDistance>=400,'Hit a 400+ ft home run'],['⭐','Rising Star',level()>=5,'Reach level 5']];let el=document.getElementById('achievements');if(!el)return;el.innerHTML='';a.forEach(([icon,name,done,desc])=>{let d=document.createElement('div');d.className='achievement';d.innerHTML='<span class="medal">'+(done?icon:'🔒')+'</span><div><b>'+name+'</b><small>'+desc+' · '+(done?'Unlocked':'Locked')+'</small></div>';el.append(d)})}
+function exportSave(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='jbgames-save.json';a.click();URL.revokeObjectURL(a.href)}
+function wipeSave(){if(confirm('Erase ALL JBgames progress on this browser? This cannot be undone.')){data=fresh();save();renderClicker();updateGlobal();alert('Progress erased.')}}
+updateGlobal();renderClicker();
+</script>
+</body>
+</html>
